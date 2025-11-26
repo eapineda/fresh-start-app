@@ -30,6 +30,10 @@ export interface ChainwayUHFPlugin {
 
   free(): Promise<{ success: boolean; message: string }>;
 
+  getLogs(): Promise<{ logs: string[] }>;
+
+  clearLogs(): Promise<{ success: boolean }>;
+
   addListener(
     eventName: 'tagRead',
     listenerFunc: (event: TagReadEvent) => void,
